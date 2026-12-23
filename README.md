@@ -1,6 +1,6 @@
 # VMware ESXi Infrastructure Labs
 
-Hands-on virtualization and network administration in an isolated home lab. Six practical labs demonstrate ESXi deployment, virtual networking, recovery, troubleshooting, resource management and multi-NIC configuration.
+Hands-on virtualization and network administration in an isolated home lab. Seven practical labs demonstrate ESXi deployment, virtual networking, recovery, troubleshooting, resource management, multi-NIC configuration and Layer 2 security.
 
 ## Environment
 
@@ -19,6 +19,7 @@ Hands-on virtualization and network administration in an isolated home lab. Six 
 | [04 – Network Troubleshooting](04-Network-Troubleshooting/) | Virtual NIC fault isolation | Link restored; 3/3 replies |
 | [05 – VM Resource Management](05-VM-Resource-Management/) | Memory resizing | Guest memory 466 → 970 MiB |
 | [06 – Multi-NIC Configuration](06-Multi-NIC-Configuration/) | Dual vNICs on separate VLANs | Both interfaces UP with distinct IPs |
+| [07 – MAC Spoofing Prevention](07-MAC-Spoofing-Prevention/) | vSwitch Layer 2 security | 0% → 100% packet loss after MAC change |
 
 ## Lab topology
 
