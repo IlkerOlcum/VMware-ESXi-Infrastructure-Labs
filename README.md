@@ -1,6 +1,6 @@
 # VMware ESXi Infrastructure Labs
 
-Hands-on virtualization and network administration in an isolated home lab. Five practical labs demonstrate ESXi deployment, virtual networking, recovery, troubleshooting and resource management.
+Hands-on virtualization and network administration in an isolated home lab. Six practical labs demonstrate ESXi deployment, virtual networking, recovery, troubleshooting, resource management and multi-NIC configuration.
 
 ## Environment
 
@@ -18,6 +18,7 @@ Hands-on virtualization and network administration in an isolated home lab. Five
 | [03 – Snapshot Recovery](03-Snapshot-Recovery/) | Memory snapshot and rollback | Deleted test file restored |
 | [04 – Network Troubleshooting](04-Network-Troubleshooting/) | Virtual NIC fault isolation | Link restored; 3/3 replies |
 | [05 – VM Resource Management](05-VM-Resource-Management/) | Memory resizing | Guest memory 466 → 970 MiB |
+| [06 – Multi-NIC Configuration](06-Multi-NIC-Configuration/) | Dual vNICs on separate VLANs | Both interfaces UP with distinct IPs |
 
 ## Lab topology
 
@@ -29,8 +30,8 @@ Windows host
           │   └── Management Network
           └── vSwitch-LAB (no uplink)
               ├── PG-LAB-VLAN10 ── LINUX-01 (.11), LINUX-02 (.12)
-              └── PG-LAB-VLAN20 ── isolation test
-                  Lab IP subnet: 192.168.10.0/24
+              └── PG-LAB-VLAN20 ── isolation test; LINUX-02 eth1 (Lab 06)
+                  Lab subnets: 192.168.10.0/24 and 192.168.20.0/24
 ```
 
 All results are from a personal lab, not a production environment. The Linux guests ran from live ISOs; their in-memory configuration is not persistent across a normal reboot. Screenshots are included in each lab.
