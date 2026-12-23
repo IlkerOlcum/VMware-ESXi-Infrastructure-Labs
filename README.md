@@ -1,2 +1,35 @@
-# VMware-ESXi-Infrastructure-Labs
-Hands-on VMware ESXi 8 lab covering hypervisor deployment, virtual networking, VLAN segmentation, snapshot recovery and incident troubleshooting.
+# VMware ESXi Infrastructure Labs
+
+Hands-on virtualization and network administration in an isolated home lab. Four practical labs demonstrate ESXi deployment, virtual networking, recovery and troubleshooting.
+
+## Environment
+
+- Windows host running VMware Workstation; nested VMware ESXi 8.0 Update 3
+- ESXi: 4 vCPUs, 8 GB RAM, local VMFS datastore
+- Two Alpine Linux live VMs: 1 vCPU, 512 MB RAM and a 4 GB virtual disk each
+- Management on vSwitch0; isolated lab traffic on vSwitch-LAB with no physical uplink
+
+## Labs
+
+| Lab | Focus | Observed outcome |
+|---|---|---|
+| [01 – ESXi Deployment](01-ESXi-Deployment/) | Host Client, datastore, VM provisioning | Host reachable; guests booted |
+| [02 – Virtual Network Segmentation](02-Virtual-Network-Segmentation/) | vSwitch, port groups, VLANs | 0% → 100% → 0% packet loss |
+| [03 – Snapshot Recovery](03-Snapshot-Recovery/) | Memory snapshot and rollback | Deleted test file restored |
+| [04 – Network Troubleshooting](04-Network-Troubleshooting/) | Virtual NIC fault isolation | Link restored; 3/3 replies |
+
+## Lab topology
+
+```text
+Windows host
+  └── VMware Workstation
+      └── ESXi 8 host
+          ├── vSwitch0 ── vmnic0 ── Workstation NAT
+          │   └── Management Network
+          └── vSwitch-LAB (no uplink)
+              ├── PG-LAB-VLAN10 ── LINUX-01 (.11), LINUX-02 (.12)
+              └── PG-LAB-VLAN20 ── isolation test
+                  Lab IP subnet: 192.168.10.0/24
+```
+
+All results are from a personal lab, not a production environment. The Linux guests ran from live ISOs; their in-memory configuration is not persistent across a normal reboot. Screenshots are included in each lab.
