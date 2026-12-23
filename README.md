@@ -1,12 +1,12 @@
 # VMware ESXi Infrastructure Labs
 
-Hands-on virtualization and network administration in an isolated home lab. Four practical labs demonstrate ESXi deployment, virtual networking, recovery and troubleshooting.
+Hands-on virtualization and network administration in an isolated home lab. Five practical labs demonstrate ESXi deployment, virtual networking, recovery, troubleshooting and resource management.
 
 ## Environment
 
 - Windows host running VMware Workstation; nested VMware ESXi 8.0 Update 3
 - ESXi: 4 vCPUs, 8 GB RAM, local VMFS datastore
-- Two Alpine Linux live VMs: 1 vCPU, 512 MB RAM and a 4 GB virtual disk each
+- Two Alpine Linux live VMs: initially 1 vCPU, 512 MB RAM and a 4 GB virtual disk each; LINUX-02 memory later increased to 1024 MB
 - Management on vSwitch0; isolated lab traffic on vSwitch-LAB with no physical uplink
 
 ## Labs
@@ -17,6 +17,7 @@ Hands-on virtualization and network administration in an isolated home lab. Four
 | [02 – Virtual Network Segmentation](02-Virtual-Network-Segmentation/) | vSwitch, port groups, VLANs | 0% → 100% → 0% packet loss |
 | [03 – Snapshot Recovery](03-Snapshot-Recovery/) | Memory snapshot and rollback | Deleted test file restored |
 | [04 – Network Troubleshooting](04-Network-Troubleshooting/) | Virtual NIC fault isolation | Link restored; 3/3 replies |
+| [05 – VM Resource Management](05-VM-Resource-Management/) | Memory resizing | Guest memory 466 → 970 MiB |
 
 ## Lab topology
 
